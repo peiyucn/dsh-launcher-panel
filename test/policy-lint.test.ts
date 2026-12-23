@@ -51,8 +51,40 @@ const BASE_FILES: Record<string, string> = {
     '| dsh.beta | true | beta |',
     '',
   ].join('\n'),
-  'CHANGELOG.md': '# Changelog\n\nEnglish: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)\n\n## [1.2.3] - 2026-01-01\n\n- fixture\n',
-  'CHANGELOG.zh-CN.md': '# 变更日志\n\n中文: [CHANGELOG.md](CHANGELOG.md)\n\n## [1.2.3] - 2026-01-01\n\n- fixture\n',
+  'CHANGELOG.md': [
+    '# Changelog',
+    '',
+    'English: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)',
+    '',
+    '## [1.2.3] - 2026-01-01',
+    '',
+    '### Added',
+    '- fixture',
+    '',
+    '### Fixed',
+    '- fixture fix',
+    '',
+    '### Improved',
+    '- fixture improvement',
+    '',
+  ].join('\n'),
+  'CHANGELOG.zh-CN.md': [
+    '# 变更日志',
+    '',
+    '中文: [CHANGELOG.md](CHANGELOG.md)',
+    '',
+    '## [1.2.3] - 2026-01-01',
+    '',
+    '### 新增功能',
+    '- fixture',
+    '',
+    '### 缺陷修复',
+    '- fixture 修复',
+    '',
+    '### 体验优化',
+    '- fixture 优化',
+    '',
+  ].join('\n'),
   '.github/workflows/ci.yml': [
     'name: ci',
     'jobs:',
@@ -143,6 +175,37 @@ test('QG004 fails when the bilingual documents stop cross-linking', () => {
 
 test('QG005 fails when CHANGELOG misses the package version', () => {
   const root = makeRepo({ 'CHANGELOG.zh-CN.md': BASE_FILES['CHANGELOG.zh-CN.md'].replace('1.2.3', '1.2.2') })
+  try {
+    assert.ok(checkRepository(root).some((line) => line.startsWith('QG005')))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('QG005 fails when a CHANGELOG entry is not categorized', () => {
+  const root = makeRepo({ 'CHANGELOG.md': BASE_FILES['CHANGELOG.md'].replace('### Added\n', '') })
+  try {
+    assert.ok(checkRepository(root).some((line) => line.startsWith('QG005')))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('QG005 fails when CHANGELOG categories differ across languages', () => {
+  const root = makeRepo({
+    'CHANGELOG.md': BASE_FILES['CHANGELOG.md'].replace('### Improved\n- fixture improvement\n', ''),
+  })
+  try {
+    assert.ok(checkRepository(root).some((line) => line.startsWith('QG005')))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('QG005 fails when CHANGELOG category item counts differ across languages', () => {
+  const root = makeRepo({
+    'CHANGELOG.md': BASE_FILES['CHANGELOG.md'].replace('- fixture improvement', '- fixture improvement\n- fixture improvement 2'),
+  })
   try {
     assert.ok(checkRepository(root).some((line) => line.startsWith('QG005')))
   } finally {

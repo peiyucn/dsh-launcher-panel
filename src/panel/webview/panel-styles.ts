@@ -11,7 +11,6 @@ export const PANEL_CSS = `
     gap: 8px;
     box-sizing: border-box;
     overflow: hidden;
-    /* Official dsh palette; dark values below override the same tokens. */
     --lap-bg: #FFFFFF;
     --lap-fg: #0F1115;
     --lap-fg2: #61666B;
@@ -71,7 +70,6 @@ export const PANEL_CSS = `
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lap-danger); flex: none; }
   .dot.running { background: var(--lap-success); box-shadow: 0 0 0 3px var(--lap-success-bg); }
   .dot.stopped { background: var(--lap-fg2); opacity: .5; box-shadow: none; }
-  /* Mirrors dsh's StateDot ongoing spinner (geometry and timing are copied). */
   .dot.matrix { background: none; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; }
   .state-spinner { display: inline-block; width: var(--spinner-size, 14px); height: var(--spinner-size, 14px); color: var(--lap-fg2); flex: none; vertical-align: -1.5px; }
   .state-spinner-motion { transform-origin: center; animation: lap-spinner-spin 1.5s linear infinite; }

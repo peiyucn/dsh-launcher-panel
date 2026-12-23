@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { checkNoComments } from '../meta/lint/check-comments.mjs'
+import { checkChangelog } from '../meta/lint/check-changelog.mjs'
 
 const ALLOWED_WORKFLOW_JOBS = new Set([
   'typecheck',
@@ -120,10 +121,15 @@ export function checkRepository(root) {
 
     if (fileExists(root, 'CHANGELOG.md') && fileExists(root, 'CHANGELOG.zh-CN.md')) {
       const version = pkg.version
-      for (const file of ['CHANGELOG.md', 'CHANGELOG.zh-CN.md']) {
-        if (firstVersion(read(root, file)) !== version) {
+      const en = read(root, 'CHANGELOG.md')
+      const zh = read(root, 'CHANGELOG.zh-CN.md')
+      for (const [file, text] of [['CHANGELOG.md', en], ['CHANGELOG.zh-CN.md', zh]]) {
+        if (firstVersion(text) !== version) {
           fail('QG005', `${file} has no latest entry for package.json version ${version}`)
         }
+      }
+      for (const issue of checkChangelog({ en, zh, version })) {
+        fail('QG005', `CHANGELOG structure: ${issue}`)
       }
     }
   } else {
