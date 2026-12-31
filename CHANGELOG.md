@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 English | [简体中文](CHANGELOG.zh-CN.md)
 
+## [0.4.8] - 2026-12-31
+
+### Fixed
+
+- Source mode now builds the checkout with the official client profile without requiring Apple signing certificates, so starting dsh from source no longer fails at the Computer Use helper step.
+
 ## [0.4.7] - 2026-11-20
 
 ### Fixed
