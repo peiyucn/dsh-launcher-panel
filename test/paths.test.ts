@@ -9,6 +9,7 @@ import {
   CLIENT_BUILD_RECORD_REL,
   DSH_BUILD_PROFILE_OFFICIAL,
   DSH_CLIENT_BUILD_PROFILE_KEY,
+  DSH_SKIP_CUA_HELPER_BUILD,
   DSH_INSTALL_MANIFEST_NAME,
   checkoutDepsStale,
   checkoutHasOfficialBrand,
@@ -361,6 +362,12 @@ test('checkoutSupportsClean detects the clean script', () => {
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+test('official source builds skip the Computer Use helper', () => {
+  assert.equal(DSH_SKIP_CUA_HELPER_BUILD, 'DSH_SKIP_CUA_HELPER_BUILD')
+  const checkout = readFileSync(new URL('../src/dsh/checkout.ts', import.meta.url), 'utf8')
+  assert.match(checkout, /\[DSH_SKIP_CUA_HELPER_BUILD\]: '1'/, 'source builds must pass the skip flag so no signing certificate is needed')
 })
 
 test('checkoutHasOfficialBrand reads the build record profile', () => {

@@ -2,6 +2,7 @@ import * as vscode from 'vscode'
 import {
   DSH_BUILD_PROFILE_OFFICIAL,
   DSH_BUILD_PROFILE_SELECTOR,
+  DSH_SKIP_CUA_HELPER_BUILD,
   checkoutDepsStale,
   checkoutHasOfficialBrand,
   checkoutReady,
@@ -79,7 +80,7 @@ export async function ensureCheckoutReady(checkout: string, host: CheckoutHost, 
   const buildOk = await setup(
     'Setup deepseek-harness (pnpm run build)',
     ['run', 'build'],
-    { [DSH_BUILD_PROFILE_SELECTOR]: DSH_BUILD_PROFILE_OFFICIAL },
+    { [DSH_BUILD_PROFILE_SELECTOR]: DSH_BUILD_PROFILE_OFFICIAL, [DSH_SKIP_CUA_HELPER_BUILD]: '1' },
   )
   if (!buildOk) {
     reportStepFailure(host, '✗ pnpm run build failed', 'DeepSeek Harness: pnpm run build failed. Check the terminal output.')
