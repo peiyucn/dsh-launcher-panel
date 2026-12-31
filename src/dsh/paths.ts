@@ -187,6 +187,7 @@ export function driveRootExists(target: string): boolean {
 }
 
 export const DSH_BUILD_PROFILE_SELECTOR = 'DSH_BUILD_CLIENT_PROFILE'
+export const DSH_SKIP_CUA_HELPER_BUILD = 'DSH_SKIP_CUA_HELPER_BUILD'
 export const DSH_CLIENT_BUILD_PROFILE_KEY = 'DSH_CLIENT_BUILD_PROFILE'
 export const DSH_CLIENT_COMMIT_HASH = 'DSH_CLIENT_COMMIT_HASH'
 export const DSH_BUILD_PROFILE_OFFICIAL = 'official'
